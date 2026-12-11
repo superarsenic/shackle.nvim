@@ -1,11 +1,11 @@
-# tether.nvim
+# shackle.nvim
 
 A small, dependency-free list of files to jump between, per project —
 in the spirit of harpoon, in ~300 lines.
 
 - One list per project: the git root of the working directory (or the
   working directory itself when it isn't in a repo).
-- Saved as JSON in `stdpath("data")/tether/`, paths relative to the project.
+- Saved as JSON in `stdpath("data")/shackle/`, paths relative to the project.
 - The menu is a normal editable buffer: delete or move lines to remove or
   reorder files; changes are saved when it closes (or on `:w`).
 - Cursor positions are left to Neovim itself (the `'"` mark / shada).
@@ -17,13 +17,13 @@ Requires Neovim 0.11+.
 With `vim.pack`:
 
 ```lua
-vim.pack.add({ { src = "https://github.com/<you>/tether.nvim" } })
+vim.pack.add({ { src = "https://github.com/<you>/shackle.nvim" } })
 ```
 
 Or from a local checkout:
 
 ```lua
-vim.opt.rtp:prepend(vim.fn.expand("~/dev/tether.nvim"))
+vim.opt.rtp:prepend(vim.fn.expand("~/dev/shackle.nvim"))
 ```
 
 ## Setup
@@ -31,13 +31,13 @@ vim.opt.rtp:prepend(vim.fn.expand("~/dev/tether.nvim"))
 `setup()` is optional; these are the defaults:
 
 ```lua
-require("tether").setup({
-  data_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "tether"),
+require("shackle").setup({
+  data_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "shackle"),
   menu = {
     width = 0.5,        -- fraction of the editor width
     max_height = 0.6,   -- fraction of the editor height
     border = nil,       -- nil: use 'winborder' (rounded if that is unset)
-    title = " Tether ",
+    title = " Shackle ",
   },
 })
 ```
@@ -45,11 +45,11 @@ require("tether").setup({
 No keymaps are set by the plugin. For example:
 
 ```lua
-local tether = require("tether")
-vim.keymap.set("n", "<leader>a", tether.add, { desc = "Tether: add file" })
-vim.keymap.set("n", "<leader>m", tether.toggle_menu, { desc = "Tether: menu" })
+local shackle = require("shackle")
+vim.keymap.set("n", "<leader>a", shackle.add, { desc = "Shackle: add file" })
+vim.keymap.set("n", "<leader>m", shackle.toggle_menu, { desc = "Shackle: menu" })
 for i = 1, 4 do
-  vim.keymap.set("n", "<leader>" .. i, function() tether.select(i) end, { desc = "Tether: file " .. i })
+  vim.keymap.set("n", "<leader>" .. i, function() shackle.select(i) end, { desc = "Shackle: file " .. i })
 end
 ```
 

@@ -1,18 +1,18 @@
--- tether.nvim: a small per-project list of files to jump between.
+-- shackle.nvim: a small per-project list of files to jump between.
 --
 -- The list is kept per project (git root of the working directory, or the
--- working directory itself) and saved as JSON under stdpath("data")/tether.
+-- working directory itself) and saved as JSON under stdpath("data")/shackle.
 -- Paths inside the project are stored relative to it.
 
 local M = {}
 
 local config = {
-	data_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "tether"),
+	data_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "shackle"),
 	menu = {
 		width = 0.5, -- fraction of the editor width
 		max_height = 0.6, -- fraction of the editor height
 		border = nil, -- nil: use 'winborder'
-		title = " Tether ",
+		title = " Shackle ",
 	},
 }
 
@@ -20,7 +20,7 @@ local config = {
 local cache = {}
 
 local function notify(msg, level)
-	vim.notify("tether: " .. msg, level or vim.log.levels.INFO)
+	vim.notify("shackle: " .. msg, level or vim.log.levels.INFO)
 end
 
 -- ── project / storage ───────────────────────────────────────────────────
@@ -200,12 +200,12 @@ function M.toggle_menu()
 
 	local buf = vim.api.nvim_create_buf(false, true)
 	vim.api.nvim_buf_set_lines(buf, 0, -1, false, list)
-	vim.api.nvim_buf_set_name(buf, "tether://" .. root)
+	vim.api.nvim_buf_set_name(buf, "shackle://" .. root)
 	vim.bo[buf].buftype = "acwrite"
 	vim.bo[buf].bufhidden = "wipe"
 	vim.bo[buf].swapfile = false
 	vim.bo[buf].modified = false
-	vim.bo[buf].filetype = "tether"
+	vim.bo[buf].filetype = "shackle"
 
 	-- the title/footer need a border; fall back to rounded if none is set
 	local border = config.menu.border
@@ -269,7 +269,7 @@ function M.toggle_menu()
 		M.select(line)
 	end)
 
-	local group = vim.api.nvim_create_augroup("TetherMenu", { clear = true })
+	local group = vim.api.nvim_create_augroup("ShackleMenu", { clear = true })
 	vim.api.nvim_create_autocmd("BufWriteCmd", { group = group, buffer = buf, callback = commit })
 	vim.api.nvim_create_autocmd("BufWinLeave", { group = group, buffer = buf, once = true, callback = commit })
 	-- close when focus moves elsewhere
