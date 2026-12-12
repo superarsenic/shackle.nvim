@@ -1,7 +1,6 @@
 # shackle.nvim
 
-A small, dependency-free list of files to jump between, per project —
-in the spirit of harpoon.
+A small, dependency-free list of files to jump between, per project.
 
 - One list per project: the git root of the working directory (or the
   working directory itself when it isn't in a repo).
